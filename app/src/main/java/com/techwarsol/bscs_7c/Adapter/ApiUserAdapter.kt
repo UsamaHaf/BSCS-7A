@@ -4,11 +4,12 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.techwarsol.bscs_7c.Interfaces.onUserClickListener
 import com.techwarsol.bscs_7c.Model.ApiUser
 import com.techwarsol.bscs_7c.R
 import com.techwarsol.bscs_7c.databinding.ItemUserApiBinding
 
-class ApiUserAdapter(private var userList: ArrayList<ApiUser>) :
+class ApiUserAdapter(private var userList: ArrayList<ApiUser> , val listener: onUserClickListener) :
     RecyclerView.Adapter<ApiUserAdapter.UserViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -27,6 +28,10 @@ class ApiUserAdapter(private var userList: ArrayList<ApiUser>) :
         val user = userList[position]
         holder.binding.tvFullName.text = "${user.firstName} ${user.lastName}"
         holder.binding.tvJobTitle.text = user.company.title
+
+        holder.itemView.setOnClickListener {
+            listener.onUserClick(user)
+        }
 
 
         //Load Network Image

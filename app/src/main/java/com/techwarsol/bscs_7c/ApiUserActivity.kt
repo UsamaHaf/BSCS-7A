@@ -1,13 +1,16 @@
 package com.techwarsol.bscs_7c
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.gson.Gson
 import com.techwarsol.bscs_7c.Adapter.ApiUserAdapter
 import com.techwarsol.bscs_7c.Interfaces.RetrofitClient
+import com.techwarsol.bscs_7c.Interfaces.onUserClickListener
 import com.techwarsol.bscs_7c.Model.ApiUser
 import com.techwarsol.bscs_7c.Model.UserResponse
 import com.techwarsol.bscs_7c.databinding.ActivityApiUserBinding
@@ -16,7 +19,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class ApiUserActivity : AppCompatActivity() {
+class ApiUserActivity : AppCompatActivity() , onUserClickListener {
 
     lateinit var binding: ActivityApiUserBinding
 
@@ -32,7 +35,7 @@ class ApiUserActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         fetchUser()
-        userAdapter = ApiUserAdapter(userList)
+        userAdapter = ApiUserAdapter(userList, this)
         binding.rvAPIUser.adapter = userAdapter
 
     }
@@ -58,5 +61,19 @@ class ApiUserActivity : AppCompatActivity() {
 
             }
         })
+    }
+
+    override fun onUserClick(user: ApiUser) {
+
+        // convert ApiUser model into JSON String
+        val userJSON = Gson().toJson(user)
+
+        //with the help of Intent Send Data to next activity
+        val intent = Intent(this@ApiUserActivity , UserDetailsActivity::class.java)
+        intent.putExtra("USER_MODEL" , userJSON)
+        startActivity(intent)
+
+        //
+
     }
 }
